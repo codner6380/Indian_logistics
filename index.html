@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India Logistics Assessment</title>
+<meta name="claude:search" content="A colourful visual research brief on India's logistics costs, PM Gati Shakti and Sagarmala. It explains how logistics costs are measured, who runs each programme, which projects are approved, funded or finished, and how the money could flow into growth, prices, exports and regions. Charts, a project status funnel, a funding breakdown and a cause-and-effect chain, with a glossary and full source list. Like an MBA project fact book or policy brief.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an MBA policy brief, dense but friendly, every term explained
+   IDEA a freight corridor map: the page runs like a route, saffron = cost, green = done, blue = water, navy = state
+   PICTURE the ₹24 lakh crore logistics bill as one long freight train of coloured wagons, then a status funnel
+   COLOUR navy #0b2a5b ground band, saffron #ff7a1a cost, India green #138a4b done, sea blue #0a8fb0 water, magenta #c2185b rail
+   TYPE Outfit 800 display + Inter text
+   LAYOUT navy band with finding + 4 figures + train; then numbered route stops for each sub-question; phone stacks */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1220);--ink:light-dark(#111a2e,#e8edf7);--mute:light-dark(#4a5570,#a5b0c8);
+--navy:#0b2a5b;--saf:#ff7a1a;--grn:#138a4b;--sea:#0a8fb0;--mag:#c2185b;--gold:#e0a400;--vio:#6a4bc4;
+--card:light-dark(#f5f7fc,#141c2e);--line:light-dark(#dfe4ef,#26304a);
+--safT:light-dark(#fff1e6,#2a1a0e);--grnT:light-dark(#e7f6ee,#0e2318);--seaT:light-dark(#e4f5fa,#0b2029);--magT:light-dark(#fce8f0,#2a0f1c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;margin-bottom:10px}
+h3{font-size:20px;font-weight:700;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--navy);color:#fff}
+.hero p{color:#d6e0f5}
+.hero .lede{font-size:18px;max-width:68ch;margin-top:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:12px;margin:26px 0}
+.kpi{background:rgba(255,255,255,.08);border-radius:14px;padding:14px 16px;border-top:5px solid var(--c)}
+.kpi b{display:block;font:800 clamp(28px,3.6vw,40px)/1 Outfit,sans-serif;color:#fff;white-space:nowrap}
+.kpi span{font-size:14px;color:#cbd6ee;display:block;margin-top:6px}
+.train{display:flex;gap:4px;height:78px;margin-top:8px}
+.wag{position:relative;border-radius:8px 8px 4px 4px;display:flex;align-items:flex-end;padding:6px 8px;color:#fff;font:600 13px/1.2 Inter,sans-serif;overflow:hidden}
+.wag::after{content:"";position:absolute;left:10%;right:10%;bottom:-1px;height:6px;background:repeating-linear-gradient(90deg,#0b2a5b 0 10px,transparent 10px 22px)}
+.trainkey{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:14px;color:#d6e0f5}
+.trainkey i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.cap{font-size:13px;color:var(--mute);margin-top:8px}
+.hero .cap{color:#aebbd8}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px)}
+nav.toc a{flex:none;text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--saf);color:#fff;outline:none}
+.stop{display:flex;gap:14px;align-items:center;margin-bottom:8px}
+.dot{flex:none;width:46px;height:46px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:800 18px Outfit,sans-serif;box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 22%,transparent)}
+.q{font-size:17px;color:var(--mute);max-width:75ch;margin-bottom:20px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.panel h3{margin-top:0}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+.term{border-radius:14px;padding:14px 16px;background:var(--t);border-left:6px solid var(--c)}
+.term b{font-family:Outfit,sans-serif;font-size:18px;display:block;margin-bottom:4px}
+.term p{margin:0 0 6px;font-size:15px}
+.term em{font-style:normal;font-size:14px;color:var(--mute);display:block}
+.bars{display:grid;gap:8px}
+.br{display:grid;grid-template-columns:minmax(7em,12em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.br .tr{height:22px;background:color-mix(in srgb,var(--ink) 7%,transparent);border-radius:6px;overflow:hidden}
+.br .f{height:100%;border-radius:6px;background:var(--c)}
+.br .v{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:4.5em;text-align:right}
+.br.hl .lab{font-weight:700}
+.tl{display:grid;gap:10px}
+.est{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;align-items:start}
+.est .yr{font:800 20px Outfit,sans-serif;color:var(--c)}
+.est .bx{border-left:3px solid var(--c);padding-left:12px}
+.est .bx b{white-space:nowrap}
+.funnel{display:grid;gap:8px}
+.fs{display:grid;grid-template-columns:minmax(0,1fr);}
+.fs .fb{border-radius:10px;padding:10px 14px;color:#fff;font-weight:600;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.fs .fb span:last-child{white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;color:#fff;background:var(--c);margin-right:6px;vertical-align:1px}
+.org{display:grid;gap:10px}
+.node{border-radius:12px;padding:12px 14px;border:2px solid var(--c);background:var(--t)}
+.node b{font-family:Outfit,sans-serif;font-size:17px}
+.node p{margin:4px 0 0;font-size:14.5px}
+.arrow{text-align:center;color:var(--mute);font-size:20px;line-height:1}
+.side{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chain{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.ch{flex:1 1 170px;border-radius:14px;padding:14px;color:#fff;background:var(--c);position:relative}
+.ch b{font-family:Outfit,sans-serif;font-size:17px;display:block;margin-bottom:4px}
+.ch p{font-size:14px;margin:0;color:#fff}
+.ch small{display:block;margin-top:8px;font-size:13px;opacity:.92}
+.score{width:100%;border-collapse:collapse;font-size:15px}
+.score th,.score td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.score th{font-size:14px;color:var(--mute)}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:700;font-size:13px;color:#fff;background:var(--c);white-space:nowrap}
+.note{border-left:5px solid var(--gold);background:light-dark(#fff8e0,#272008);padding:12px 16px;border-radius:0 12px 12px 0;margin:16px 0;font-size:15px}
+.src{columns:2 340px;column-gap:32px;font-size:14px;padding-left:20px}
+.src li{margin-bottom:6px;break-inside:avoid}
+.scroll{overflow-x:auto}
+ul.tight{margin:6px 0 10px;padding-left:20px}
+ul.tight li{margin-bottom:4px}
+.alt{background:var(--card)}
+@media(max-width:600px){
+.train{height:64px}.wag{font-size:0}
+.br{grid-template-columns:minmax(6em,8em) minmax(0,1fr) auto;font-size:13px}
+.side{grid-template-columns:1fr}
+.score{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l) ": ";font-weight:700;color:var(--mute)}}
+@media(prefers-reduced-motion:no-preference){.f{animation:grow 1s ease-out both}@keyframes grow{from{width:0}}}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+ <div class="wrap">
+  <h1>India's logistics bill is about 8% of GDP. The bigger test now is turning approved projects into finished ones.</h1>
+  <p class="lede">A research fact book for Project 3: how logistics costs are measured, who runs PM Gati Shakti and Sagarmala, what is approved versus spent versus actually built, how it is funded, and what it could mean for growth, prices, exports and regions. Figures are the latest public ones found as of December 2026.</p>
+  <div class="kpis">
+   <div class="kpi" style="--c:var(--saf)"><b>7.97%</b><span>logistics cost as a share of GDP, FY2023-24 (₹24.01 lakh crore). DPIIT–NCAER, Sept 2025</span></div>
+   <div class="kpi" style="--c:var(--gold)"><b>₹18.66 lakh cr</b><span>396 big infra projects checked through PM Gati Shakti; 256 sanctioned, 198 under way (Aug 2026)</span></div>
+   <div class="kpi" style="--c:var(--grn)"><b>315 of 845</b><span>Sagarmala projects completed: ₹1.57 of ₹6.06 lakh crore by value (Mar 2026)</span></div>
+   <div class="kpi" style="--c:var(--sea)"><b>₹12.2 lakh cr</b><span>Centre's capital spending planned for FY2026-27, 3.1% of GDP (Budget Estimate)</span></div>
+  </div>
+  <h3 style="color:#fff">Where the ₹24 lakh crore goes: India's yearly freight bill as a train of wagons</h3>
+  <div class="train" id="train"></div>
+  <div class="trainkey" id="trainkey"></div>
+  <p class="cap">Wagon length = share of total logistics cost, FY2023-24. Road freight alone is about 42%. Source: NCAER Logistics Cost Study for DPIIT (Sept 2025). Water and air include imported services.</p>
+ </div>
+</header>
+
+<nav class="toc" aria-label="Sections"><div class="wrap">
+ <a href="#words">Words first</a><a href="#q1">1 · Costs</a><a href="#q2">2 · Institutions</a><a href="#q3">3 · Project status</a><a href="#q4">4 · Funding & effects</a><a href="#macro">Macro chain</a><a href="#verdict">Assessment</a><a href="#sources">Sources</a>
+</div></nav>
+
+<section class="band" id="words"><div class="wrap">
+ <h2>Words first: every term used on this page, in plain language</h2>
+ <p class="q">Read these once. Each term is explained simply with an everyday example before it is used below.</p>
+ <div class="gl" id="glossary"></div>
+</div></section>
+
+<section class="band alt" id="q1"><div class="wrap">
+ <div class="stop"><div class="dot" style="--c:var(--saf)">1</div><h2>How logistics costs are measured, and why the old "14% of GDP" was wrong</h2></div>
+ <p class="q">Sub-question 1: How are logistics costs measured in India, what estimates are available, and how do they affect firms, prices and trade competitiveness?</p>
+ <div class="grid2">
+  <div class="panel">
+   <h3>Three ways to measure</h3>
+   <ul class="tight">
+    <li><b>Top-down</b> (start from the whole economy): take national data such as the Supply and Use Tables and National Accounts, and add up what all industries pay for transport, storage and handling. Like checking your total yearly spend on your bank statement.</li>
+    <li><b>Bottom-up</b> (start from the ground): survey truckers, warehouses and firms about their actual rates and volumes, then scale up. Like asking each family member what they spent and adding it.</li>
+    <li><b>Hybrid</b> (both): the 2025 DPIIT–NCAER study used national data plus surveys of 500+ user firms and 3,000+ service providers (about 2,223 road transporters, 350 rail agents, 225 air and 83 warehouse respondents).</li>
+   </ul>
+   <h3>The estimates over time</h3>
+   <div class="tl" id="estimates"></div>
+   <div class="note"><b>Careful when comparing:</b> some studies divide by GDP, others by GVA or "non-services output" (farming + mining + manufacturing). The same ₹24.01 lakh crore is 7.97% of GDP but 9.09% of non-services output. Foreign numbers (China 14.4%, US about 8.8%) also use different definitions, so treat country rankings as rough.</div>
+  </div>
+  <div>
+   <div class="panel">
+    <h3>Cost per tonne-km by mode (₹)</h3>
+    <p class="cap" style="margin-top:0">What it costs to move 1 tonne of goods for 1 km, FY2023-24. Lower is cheaper.</p>
+    <div class="bars" id="ptpk"></div>
+    <p class="cap">Air costs about ₹72 per tonne-km, roughly 19 times road, so it is shown as text, not a bar. Rail starts beating road on cost beyond roughly 600 km. Source: NCAER (2025).</p>
+   </div>
+   <div class="panel" style="margin-top:16px">
+    <h3>Who feels it most: logistics cost as % of a firm's sales</h3>
+    <div class="bars" id="firms"></div>
+    <p class="cap">Small firms (turnover under ₹5 crore) pay more than twice the share large firms pay, because they cannot fill whole trucks, bargain on rates or own warehouses. Source: NCAER (2025), via Business Standard.</p>
+   </div>
+  </div>
+ </div>
+ <h3>How high logistics costs affect firms, prices and trade</h3>
+ <div class="grid3">
+  <div class="term" style="--c:var(--saf);--t:var(--safT)"><b>Firms</b><p>Freight, warehousing and stock tied up in transit eat into margins. Firms hold extra inventory as a buffer when delivery times are uncertain, which locks up working capital. MSMEs are hit hardest (16.9% of sales vs 7.6%).</p></div>
+  <div class="term" style="--c:var(--mag);--t:var(--magT)"><b>Prices</b><p>Transport is a cost in nearly every product, so a diesel or freight rate jump spreads into food and goods prices (cost-push inflation). Perishables suffer most: weak cold chains mean waste, which shows up as price spikes for onions or tomatoes.</p></div>
+  <div class="term" style="--c:var(--sea);--t:var(--seaT)"><b>Trade competitiveness</b><p>Exporters compete on landed price and reliability. Slow port clearance, long truck hauls to ports and documentation delays add cost and days. India's World Bank LPI rank improved from 44 (2018) to 38 of 139 (2023); container dwell time was about 2.6 days.</p></div>
+ </div>
+ <h3>LEADS 2025: how states compare</h3>
+ <p>LEADS (Logistics Ease Across Different States) is DPIIT's yearly state report card. The 7th edition (2025) puts states into four bands instead of a single rank: <b>Exemplars</b> (Tamil Nadu, Uttar Pradesh, Mizoram, Delhi), <b>High performers</b> (including Gujarat and Kerala), <b>Accelerators</b> and <b>Growth-seekers</b>. It scores infrastructure, services, regulatory ease and policy support, with about 59% of weight on objective data rather than survey opinion. Use it in your project to show the <i>regional</i> spread of logistics quality.</p>
+</div></section>
+
+<section class="band" id="q2"><div class="wrap">
+ <div class="stop"><div class="dot" style="--c:var(--navy)">2</div><h2>Who does what: Gati Shakti plans the map, Sagarmala builds around the ports</h2></div>
+ <p class="q">Sub-question 2: What are the roles of key institutions in PM Gati Shakti and Sagarmala, and how do these programmes coordinate infrastructure planning?</p>
+ <div class="grid2">
+  <div class="panel">
+   <h3><span class="tag" style="--c:var(--navy)">Oct 2021</span>PM Gati Shakti National Master Plan</h3>
+   <p>Not a new pot of money. It is a shared digital map (GIS) where 58 central ministries and all 36 States/UTs put their roads, rail lines, pipelines, power lines, forests, rivers and land records in one place, so a new project can be planned once instead of being dug up three times.</p>
+   <div class="org">
+    <div class="node" style="--c:var(--navy);--t:color-mix(in srgb,var(--navy) 10%,var(--bg))"><b>Empowered Group of Secretaries (EGoS)</b><p>Chaired by the Cabinet Secretary. Top decision body: approves changes to the master plan, resolves inter-ministry fights.</p></div>
+    <div class="arrow">↓</div>
+    <div class="node" style="--c:var(--sea);--t:var(--seaT)"><b>Network Planning Group (NPG)</b><p>Planning heads of infrastructure ministries. Examines every large network project (generally above ₹500 crore) for overlaps, gaps and last-mile links before it goes for funding approval.</p></div>
+    <div class="arrow">↓</div>
+    <div class="side">
+     <div class="node" style="--c:var(--saf);--t:var(--safT)"><b>Technical Support Unit</b><p>Domain experts who do the analysis for NPG.</p></div>
+     <div class="node" style="--c:var(--grn);--t:var(--grnT)"><b>Logistics Division, DPIIT</b><p>The secretariat. Also runs the National Logistics Policy, LEADS and ULIP.</p></div>
+    </div>
+    <div class="node" style="--c:var(--vio);--t:color-mix(in srgb,var(--vio) 10%,var(--bg))"><b>BISAG-N</b><p>Builds and runs the GIS platform. In Oct 2025 a public version opened selected data to private firms.</p></div>
+   </div>
+   <p class="cap">Sources: PIB Backgrounder on PM GatiShakti (Oct 2026); CCEA approval of the framework (Oct 2021).</p>
+  </div>
+  <div class="panel">
+   <h3><span class="tag" style="--c:var(--sea)">2015</span>Sagarmala Programme (Ministry of Ports, Shipping and Waterways)</h3>
+   <p>A port-led development plan. Five pillars: port modernisation and new ports; port connectivity (road, rail, waterways); port-led industrial clusters; coastal community development; coastal shipping and inland waterways.</p>
+   <div class="org">
+    <div class="node" style="--c:var(--navy);--t:color-mix(in srgb,var(--navy) 10%,var(--bg))"><b>National Sagarmala Apex Committee (NSAC)</b><p>Set up May 2015, chaired by the shipping minister with chief ministers of coastal states. Policy direction and review.</p></div>
+    <div class="arrow">↓</div>
+    <div class="node" style="--c:var(--sea);--t:var(--seaT)"><b>Maritime State Development Council + State Sagarmala Committees</b><p>Centre–state coordination; states pick, coordinate and monitor projects in their coastal areas.</p></div>
+    <div class="arrow">↓</div>
+    <div class="side">
+     <div class="node" style="--c:var(--grn);--t:var(--grnT)"><b>Sagarmala Finance Corp. (SMFCL)</b><p>Was Sagarmala Development Co. (2016). Became a maritime lender (NBFC) in June 2025; ~₹4,300 crore loans sanctioned by Dec 2025.</p></div>
+     <div class="node" style="--c:var(--saf);--t:var(--safT)"><b>Builders on the ground</b><p>Major port authorities, IWAI (waterways), state maritime boards, NHAI and Railways for connectivity links.</p></div>
+    </div>
+   </div>
+   <p class="cap">Source: PIB on Sagarmala (Apr 2026); sagarmala.gov.in institutional framework.</p>
+  </div>
+ </div>
+ <h3>How the pieces fit together</h3>
+ <div class="grid3">
+  <div class="term" style="--c:var(--navy);--t:color-mix(in srgb,var(--navy) 8%,var(--bg))"><b>National Logistics Policy (Sept 2022)</b><p>The "why": cut logistics cost toward global benchmarks, reach the top 25 in the World Bank LPI by 2030, and use data for decisions. Tools: ULIP (one data link for 46+ government systems), LEADS, logistics data bank.</p></div>
+  <div class="term" style="--c:var(--sea);--t:var(--seaT)"><b>Gati Shakti (Oct 2021)</b><p>The "where": one map so roads, rail and port links join up. Sagarmala's port-connectivity projects are planned on this same map and checked by NPG.</p></div>
+  <div class="term" style="--c:var(--grn);--t:var(--grnT)"><b>Sagarmala (2015)</b><p>The "what" at the coast: ports, coastal berths, fishing harbours, rail/road links to ports, waterways. Sagarmala 2.0 adds shipbuilding and maritime finance.</p></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="q3"><div class="wrap">
+ <div class="stop"><div class="dot" style="--c:var(--grn)">3</div><h2>From promise to concrete: most of the pipeline is still approved, not built</h2></div>
+ <p class="q">Sub-question 3: Which projects are completed, ongoing or planned? Distinguish announcements and approvals from actual expenditure and completed physical works.</p>
+ <div class="note"><b>The key distinction for your project.</b> Four different things get reported, often in the same press release: <b>Announced</b> (a plan or target is stated) → <b>Approved / sanctioned</b> (the Cabinet or a ministry says yes and sets a budget) → <b>Spent</b> (money actually paid out, shown as "Actuals" in budget papers) → <b>Completed</b> (the road, berth or terminal is physically working). Headline numbers like "₹18.66 lakh crore" are approvals, not spending.</div>
+ <div class="grid2">
+  <div class="panel">
+   <h3>PM Gati Shakti: projects checked by the Network Planning Group</h3>
+   <div class="funnel" id="gsFunnel"></div>
+   <p class="cap">As of 11 Aug 2026. No consolidated public figure for "completed" or "rupees spent" exists for NPG-cleared projects: that must be traced ministry by ministry (e.g., MoRTH, Railways). Source: PIB Backgrounder; IANS (Aug 2026).</p>
+   <h3>Gati Shakti Cargo Terminals (Railways)</h3>
+   <div class="funnel" id="gctFunnel"></div>
+   <p class="cap">142 terminals commissioned with ~224 MTPA capacity, handling 146 million tonnes in FY2025-26, with about ₹10,000 crore private investment; 310 more have in-principle approval. Source: NBM&CW / Railways (Jul 2026).</p>
+  </div>
+  <div class="panel">
+   <h3>Sagarmala: 845 projects, ₹6.06 lakh crore</h3>
+   <div class="bars" id="sgCount"></div>
+   <p class="cap">By number of projects, as of 24 Mar 2026.</p>
+   <div class="bars" id="sgValue" style="margin-top:12px"></div>
+   <p class="cap">By value: completed projects are worth ₹1.57 lakh crore, about 26% of the ₹6.06 lakh crore portfolio. Source: PIB/MoPSW (Apr 2026).</p>
+   <h3>Port-connectivity subset (road and rail links to ports)</h3>
+   <div class="bars" id="sgConn"></div>
+   <p class="cap">272 projects, as stated in Parliament (Jul 2025). Delays blamed on land acquisition, clearances and centre–state coordination.</p>
+   <div class="note" style="margin-bottom:0"><b>Spending gap, older evidence:</b> the Parliamentary Standing Committee (Mar 2022) found only ₹19,488 crore used out of ₹1.36 lakh crore allocated for connectivity projects, about 14%. Check for a newer committee report before final submission.</div>
+  </div>
+ </div>
+ <h3>Physical outcomes you can actually measure</h3>
+ <div class="grid3" id="outcomes"></div>
+</div></section>
+
+<section class="band" id="q4"><div class="wrap">
+ <div class="stop"><div class="dot" style="--c:var(--mag)">4</div><h2>Who pays: the budget is big, Sagarmala's own line is tiny, and private money fills the gap</h2></div>
+ <p class="q">Sub-question 4: What budgetary and non-budgetary funding supports these programmes, and what evidence indicates effects on connectivity, productivity, investment, exports or regional development?</p>
+ <div class="grid2">
+  <div class="panel">
+   <h3>Centre's capital spending has more than tripled since FY20 (₹ lakh crore)</h3>
+   <div class="bars" id="capex"></div>
+   <p class="cap">Actuals to FY25, Revised Estimate for FY26, Budget Estimate for FY27. FY27 effective capex (adding capital grants to states) is about 4.4% of GDP. Sources: Union Budget documents; Business Standard (Feb 2026). Earlier-year actuals rounded from Budget at a Glance.</p>
+   <h3>FY2026-27 budget lines that build logistics</h3>
+   <div class="bars" id="fy27"></div>
+   <p class="cap">Railways capex ~₹2.93 lakh crore; Roads ministry ₹3.09 lakh crore in total, of which capex ₹2.94 lakh crore. Sources: Business Today; Free Press Journal (Feb 2026).</p>
+  </div>
+  <div class="panel">
+   <h3>Sagarmala's direct budget line (₹ crore)</h3>
+   <div class="bars" id="sgBudget"></div>
+   <p class="cap">Cut about 29% in FY27 versus FY26 BE, while new maritime funds grew. Source: Union Budget 2026-27 via India Shipping News / Swarajya.</p>
+   <div class="note"><b>Why ₹617 crore can't build ₹6 lakh crore of projects:</b> the Sagarmala line only gives grants and seed money. Most projects are paid for by port authorities from their own earnings, by other ministries (NHAI, Railways), by states and by private investors under PPP. About ₹2.42 lakh crore of the portfolio is PPP (Jul 2025).</div>
+   <h3>Non-budgetary money</h3>
+   <ul class="tight" id="nonbud"></ul>
+  </div>
+ </div>
+ <h3>Evidence of effects so far</h3>
+ <div class="scroll"><table class="score stack">
+  <thead><tr><th>Channel</th><th>Indicator</th><th>Before → after</th><th>How strong is the link?</th></tr></thead>
+  <tbody id="evidence"></tbody>
+ </table></div>
+ <p class="cap">"Associated" means the numbers moved together; it does not prove the programmes caused it. Many things (demand, oil prices, GST, global trade) move these indicators too.</p>
+</div></section>
+
+<section class="band alt" id="macro"><div class="wrap">
+ <h2>The macro chain: how a rupee of infrastructure could reach GDP</h2>
+ <p class="q">Read left to right. Each box is a link you can test in your project; the last row shows what can break the chain.</p>
+ <div class="chain" id="chain"></div>
+ <h3>What can break the chain</h3>
+ <div class="grid3" id="risks"></div>
+</div></section>
+
+<section class="band" id="verdict"><div class="wrap">
+ <h2>Assessment: strong on planning and spending, weaker on completion and proof of impact</h2>
+ <div class="scroll"><table class="score stack">
+  <thead><tr><th>Area</th><th>Rating</th><th>Why</th></tr></thead>
+  <tbody id="scoreRows"></tbody>
+ </table></div>
+ <h3>Gaps to flag honestly in your project</h3>
+ <ul class="tight">
+  <li>No single dashboard links NPG-cleared projects to rupees spent and kilometres finished; you have to assemble it from ministries.</li>
+  <li>The 7.97% figure is one study for one year; there is no official yearly series yet, so "logistics cost fell" cannot be shown cleanly over time.</li>
+  <li>Rail's share of freight remains far below the National Rail Plan aim of 45% by 2030; road still dominates the bill.</li>
+  <li>Sagarmala's spending data is fragmented across port authorities, IWAI, states and PPP partners.</li>
+ </ul>
+ <h3>A suggested storyline for your presentation</h3>
+ <ol class="tight">
+  <li>The cost problem: the train chart and tonne-km chart (Q1).</li>
+  <li>The machinery: the two org charts (Q2).</li>
+  <li>The reality check: the funnels from approved to completed (Q3).</li>
+  <li>The money and the early evidence: capex bars, Sagarmala line, evidence table (Q4).</li>
+  <li>The macro chain and risks, ending with this scorecard.</li>
+ </ol>
+</div></section>
+
+<section class="band alt" id="sources"><div class="wrap">
+ <h2>Sources</h2>
+ <p class="cap">All accessed December 2026. Where a news report summarises an official document, the official source is named first.</p>
+ <ol class="src" id="srcList"></ol>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('en-IN');
+
+const train=[["Road freight",10.01,"var(--saf)"],["Storage & warehousing",5.95,"var(--grn)"],["Handling & admin",3.84,"var(--vio)"],["Water (coastal, inland, sea)",1.82,"var(--sea)"],["Rail",1.61,"var(--mag)"],["Air",0.75,"var(--gold)"]];
+const tot=train.reduce((a,r)=>a+r[1],0);
+$("train").innerHTML=train.map(r=>`<div class="wag" style="flex:${r[1]};background:${r[2]}" title="${r[0]}: ₹${r[1]} lakh crore">${(r[1]/tot*100).toFixed(0)}%</div>`).join('');
+$("trainkey").innerHTML=train.map(r=>`<span><i style="background:${r[2]}"></i>${r[0]}: ₹${r[1]} lakh cr</span>`).join('');
+
+const gl=[
+["Logistics","Everything it takes to move goods from where they are made to where they are used: trucks, trains, ships, warehouses, loading, paperwork.","Example: getting a carton of Tamil Nadu textiles onto a ship at Chennai and into a store in Dubai.","--saf","--safT"],
+["Logistics cost","The total money spent on logistics in a year: freight charges, warehouse rent, loading and handling, and admin.","Example: if a ₹100 shirt needs ₹8 of transport and storage, its logistics cost is ₹8.","--saf","--safT"],
+["GDP and \"% of GDP\"","GDP is the value of everything a country produces in a year. Saying a cost is \"8% of GDP\" compares its size with the whole economy.","Example: India's logistics bill of ₹24 lakh crore is about 8 rupees out of every 100 rupees of output.","--navy","--card"],
+["Lakh crore","Indian counting: 1 lakh crore = ₹1,00,000 crore = ₹1 trillion (about US$12 billion).","Example: ₹24 lakh crore is ₹24 trillion.","--navy","--card"],
+["Tonne-km and modal share","A tonne-km is 1 tonne moved 1 km. Modal share is how much freight goes by each mode (road, rail, water, air).","Example: a 10-tonne truck going 500 km = 5,000 tonne-km.","--mag","--magT"],
+["Inventory holding cost","The cost of keeping stock waiting: money locked in goods, rent, spoilage. Slow, unpredictable delivery makes firms keep more stock.","Example: a shop that keeps 30 days of stock instead of 10 because trucks are unreliable.","--mag","--magT"],
+["Capex (capital expenditure)","Government spending on things that last for years, like roads, railway lines and ports, rather than on salaries or subsidies.","Example: building a new highway is capex; paying the toll booth staff is not.","--grn","--grnT"],
+["BE, RE and Actuals","Budget Estimate = the plan in February. Revised Estimate = the updated guess a year later. Actuals = what was really spent, known after the year ends.","Example: Sagarmala FY26 had BE ₹866 crore but RE only ₹699 crore.","--grn","--grnT"],
+["PPP and EPC","PPP (public–private partnership): a private firm builds and runs an asset and earns from it. EPC: the government pays a contractor to build it and keeps it.","Example: a private company running a port terminal for 30 years is PPP.","--sea","--seaT"],
+["Asset monetisation, InvIT","Leasing out finished public assets (a toll road) to private investors for upfront cash. An InvIT is a fund that owns such assets and pays investors from the income, like a mutual fund for roads.","Example: NHAI gets cash today by giving tolls on a highway to an InvIT for 20 years.","--sea","--seaT"],
+["NBFC","Non-bank finance company: lends money like a bank but cannot take ordinary savings deposits.","Example: Sagarmala Finance Corporation lending to a shipyard.","--vio","--card"],
+["LPI and LEADS","LPI is the World Bank's Logistics Performance Index ranking 139 countries. LEADS is India's own index that grades states.","Example: India ranked 38th in LPI 2023; Tamil Nadu is an Exemplar in LEADS 2025.","--vio","--card"],
+["Dwell time and turnaround time","Dwell time: how long a container sits at a port. Turnaround time: how long a ship takes from arrival to leaving.","Example: ship turnaround at major ports fell from 96 to 49.5 hours.","--gold","--card"],
+["Multiplier and crowding in","Multiplier: how many rupees of GDP one rupee of spending creates. Crowding in: public investment encouraging private firms to invest too.","Example: a new freight corridor leads a company to build a warehouse next to it.","--gold","--card"],
+["GIS / master plan","GIS is a computer map with layers of data. Gati Shakti's master plan is one GIS map shared by all ministries.","Example: the rail planner can see the forest layer and the gas pipeline layer before drawing a new line.","--navy","--card"]
+];
+$("glossary").innerHTML=gl.map(g=>`<div class="term" style="--c:var(${g[3]});--t:var(${g[4]})"><b>${g[0]}</b><p>${g[1]}</p><em>${g[2]}</em></div>`).join('');
+
+const est=[["2015","AVALON / CII","10.9% of GVA","Consultant estimate, partly built from international ratios.","var(--mute)"],["2016","Armstrong & Associates","about 13% of GDP","Source of the popular \"13–14%\" figure; not India-specific data.","var(--mute)"],["FY18","NCAER (2019)","8.1% of GDP","First NCAER estimate.","var(--sea)"],["FY22","NCAER (2023)","7.8–8.9% of GDP","Range, using national accounts.","var(--sea)"],["FY24","DPIIT–NCAER (2025)","7.97% of GDP","Hybrid method with surveys; ₹24.01 lakh crore; now the official benchmark.","var(--saf)"]];
+$("estimates").innerHTML=est.map(e=>`<div class="est" style="--c:${e[4]}"><div class="yr">${e[0]}</div><div class="bx"><b>${e[2]}</b> · ${e[1]}<br><span class="cap">${e[3]}</span></div></div>`).join('');
+
+const bars=(id,rows,max,unit)=>{$(id).innerHTML=rows.map(r=>`<div class="br${r[3]?' hl':''}"><span class="lab">${r[0]}</span><div class="tr"><div class="f" style="width:${Math.max(1.5,r[1]/max*100)}%;--c:${r[2]}"></div></div><span class="v">${unit(r[1])}</span></div>`).join('')};
+bars("ptpk",[["Coastal shipping",1.80,"var(--sea)"],["Rail",1.96,"var(--mag)"],["Waterways (avg)",2.30,"var(--sea)"],["Inland waterways",3.30,"var(--sea)"],["Road",3.78,"var(--saf)",1]],4,v=>"₹"+v.toFixed(2));
+bars("firms",[["Small firms (<₹5 cr)",16.9,"var(--saf)",1],["Large firms",7.6,"var(--grn)"]],18,v=>v+"%");
+
+const funnel=(id,rows)=>{const mx=rows[0][1];$(id).innerHTML=rows.map(r=>`<div class="fs"><div class="fb" style="width:${Math.max(34,r[1]/mx*100)}%;background:${r[2]}"><span>${r[0]}</span><span>${r[3]}</span></div></div>`).join('')};
+funnel("gsFunnel",[["Evaluated by NPG",396,"var(--navy)","396 · ₹18.66 lakh cr"],["Sanctioned (approved)",256,"var(--sea)","256"],["Under implementation",198,"var(--saf)","198"],["Completed",60,"#8a93a8","not reported"]]);
+funnel("gctFunnel",[["In-principle approval (pipeline)",310,"var(--sea)","310 more"],["Commissioned and working",142,"var(--grn)","142"]]);
+
+bars("sgCount",[["Completed",315,"var(--grn)",1],["Under implementation",210,"var(--saf)"],["Planning / development",320,"var(--sea)"]],845,v=>v+" projects");
+bars("sgValue",[["Total portfolio",6.06,"var(--navy)"],["Completed",1.57,"var(--grn)",1]],6.06,v=>"₹"+v+" lakh cr");
+bars("sgConn",[["Completed",74,"var(--grn)",1],["Under implementation",67,"var(--saf)"],["Development stage",131,"var(--sea)"]],272,v=>v);
+
+const out=[["Ship turnaround at major ports","96 h → 49.5 h","2014 to 2025","--sea","--seaT"],["Cargo at major ports","915 MT","FY2025-26, beat 904 MT target, +7.1%","--sea","--seaT"],["Inland waterway cargo","18 → 146 MT","FY14 to FY25","--sea","--seaT"],["National Highways network","91,287 → 1,46,572 km","FY14 to Dec 2025","--saf","--safT"],["High-speed road corridors","~550 → 5,300+ km","FY14 to Dec 2025","--saf","--safT"],["Sagarmala Ro-Pax / ferries","17 of 29 done","35 lakh+ passengers served","--grn","--grnT"]];
+$("outcomes").innerHTML=out.map(o=>`<div class="term" style="--c:var(${o[3]});--t:var(${o[4]})"><b style="font-size:24px">${o[1]}</b><p>${o[0]}</p><em>${o[2]}</em></div>`).join('');
+
+bars("capex",[["FY20",3.36,"var(--sea)"],["FY21",4.26,"var(--sea)"],["FY22",5.93,"var(--sea)"],["FY23",7.40,"var(--sea)"],["FY24",9.49,"var(--sea)"],["FY25",10.52,"var(--sea)"],["FY26 (RE)",10.96,"var(--gold)"],["FY27 (BE)",12.20,"var(--saf)",1]],12.2,v=>"₹"+v.toFixed(2));
+bars("fy27",[["Roads (MoRTH) capex",2.94,"var(--saf)"],["Railways capex",2.93,"var(--mag)"],["Rest of central capex",6.33,"#8a93a8"]],12.2,v=>"₹"+v.toFixed(2)+" lakh cr");
+bars("sgBudget",[["FY25 actual",658,"var(--grn)"],["FY26 BE",866,"var(--sea)"],["FY26 RE",699,"var(--gold)"],["FY27 BE",617,"var(--saf)",1],["Maritime Dev. Fund FY27",1000,"var(--vio)"]],1000,v=>"₹"+fmt(v));
+
+const nb=["<b>PPP:</b> about ₹2.42 lakh crore of Sagarmala's portfolio is private–public partnership (Jul 2025).",
+"<b>National Monetisation Pipeline 2.0</b> (Feb 2026): ₹16.72 lakh crore over FY26–FY30, incl. highways ₹4.42, ports ₹2.63, railways ₹2.62 lakh crore; about ₹5.8 lakh crore expected private investment. Roads ministry target for FY27: ₹30,000 crore via toll bundles and InvITs.",
+"<b>Maritime package</b> (approved Sept 2025): ₹69,725 crore, made of Maritime Development Fund ₹25,000 crore (Govt holds 49% of its ₹20,000 crore investment arm), shipbuilding financial aid ₹24,736 crore, and shipbuilding development ₹19,989 crore. Aims to draw ~₹4.5 lakh crore investment.",
+"<b>Sagarmala 2.0</b> (announced 2026): ₹85,482 crore budget support to catalyse ₹3.6 lakh crore investment. This is a plan, not money spent.",
+"<b>Sagarmala Finance Corporation:</b> ~₹4,300 crore of loans sanctioned by Dec 2025.",
+"<b>Gati Shakti Cargo Terminals:</b> ~₹10,000 crore private investment in rail freight terminals."];
+$("nonbud").innerHTML=nb.map(x=>`<li>${x}</li>`).join('');
+
+const ev=[["Connectivity","Highway length; inland waterway cargo","91k → 147k km; 18 → 146 MT","Direct: these are the assets themselves"],["Productivity","Ship turnaround; container dwell time","96 → 49.5 h; ~2.6 days (2023)","Fairly direct for port reforms and digitisation"],["Logistics cost","Cost as % of GDP","about 8% (one-year estimate)","Weak for trend: no official yearly series yet"],["Investment","Private money in GCTs; India's share of South Asia private infra capital","₹10,000 cr; over 90% (Economic Survey 2025-26)","Associated; suggests crowding in"],["Growth multiplier","GDP per ₹1 spent on National Highways","₹3.2 (IIM Bangalore study)","Model estimate, not observed"],["Exports","Total goods + services exports","$825 bn (FY25) → $860 bn (FY26), +4.2%","Associated only; services and global demand dominate"],["Trade logistics","World Bank LPI rank","44 (2018) → 38 (2023)","Associated; ranking partly survey-based"],["Regional development","LEADS state bands; Sagarmala jobs","4 Exemplar states; ~1 crore jobs potential","Mostly projected, not measured"]];
+$("evidence").innerHTML=ev.map(r=>`<tr><td data-l="Channel"><b>${r[0]}</b></td><td data-l="Indicator">${r[1]}</td><td data-l="Before → after">${r[2]}</td><td data-l="Link">${r[3]}</td></tr>`).join('');
+
+const ch=[["1 · Public capex","₹12.2 lakh crore central capex (FY27) plus PPP and monetisation money.","Measured in budget actuals","var(--navy)"],["2 · Better networks","Roads, rail terminals, berths and waterways, planned together on one map.","km built, terminals opened","var(--sea)"],["3 · Lower time and cost","Faster turnaround, cheaper modes (rail, coastal), less waiting.","₹ per tonne-km, hours, days","var(--grn)"],["4 · Firm effects","Less inventory, wider markets, MSMEs can reach buyers.","Logistics % of sales","var(--saf)"],["5 · Macro outcomes","Higher productivity and GDP; softer cost-push inflation; more exports; private investment crowding in; new hubs in lagging regions.","GDP growth, CPI, exports, investment","var(--mag)"]];
+$("chain").innerHTML=ch.map(c=>`<div class="ch" style="--c:${c[3]}"><b>${c[0]}</b><p>${c[1]}</p><small>Measure: ${c[2]}</small></div>`).join('');
+
+const rk=[["Delays and cost overruns","Land acquisition and clearances stall projects; Sagarmala connectivity had 131 of 272 still at development stage in 2025.","--saf","--safT"],["Fiscal pressure","Capex is funded partly by borrowing; the FY27 fiscal deficit target is 4.3% of GDP, so high interest costs can squeeze future capex.","--mag","--magT"],["Modal shift is slow","Road still carries most freight and over 40% of the logistics bill, so cheaper rail and water gains stay small.","--sea","--seaT"]];
+$("risks").innerHTML=rk.map(r=>`<div class="term" style="--c:var(${r[2]});--t:var(${r[3]})"><b>${r[0]}</b><p>${r[1]}</p></div>`).join('');
+
+const sc=[["Measuring logistics cost","Good","var(--grn)","First India-specific hybrid estimate (7.97%) replaces the inflated 13–14% claim; but only one year."],["Institutions and coordination","Strong","var(--grn)","Clear three-tier Gati Shakti structure, 58 ministries and all states on one map; NLP and LEADS add accountability."],["Approvals and pipeline","Strong","var(--grn)","₹18.66 lakh crore evaluated; Sagarmala portfolio ₹6.06 lakh crore."],["Actual completion","Mixed","var(--gold)","Sagarmala ~26% complete by value after 11 years; no completion figure for NPG projects."],["Funding","Strong but concentrated","var(--gold)","Record central capex; Sagarmala's own line falling; growing reliance on PPP, monetisation and new funds."],["Proof of macro impact","Early","var(--saf)","Port and waterway gains are clear; links to exports, prices and regional growth are associations, not proven effects."]];
+$("scoreRows").innerHTML=sc.map(s=>`<tr><td data-l="Area"><b>${s[0]}</b></td><td data-l="Rating"><span class="pill" style="--c:${s[2]}">${s[1]}</span></td><td data-l="Why">${s[3]}</td></tr>`).join('');
+
+const src=[
+["DPIIT–NCAER, Logistics Cost in India: Assessment and Long-term Framework (Sept 2025)","https://ncaer.org/wp-content/uploads/2025/09/NCAER_Logistic_Study_Report_Sept2025.pdf"],
+["PIB, DPIIT release on logistics cost study (Sept 2025)","https://www.pib.gov.in/PressReleasePage.aspx?PRID=2168995"],
+["Business Standard, Confidence in India's logistics cost (Nov 2025)","https://www.business-standard.com/amp/opinion/columns/confidence-in-india-s-logistics-cost-the-story-of-economic-transition-125112001452_1.html"],
+["Logistics Insider, India's logistics cost at 7.9% of GDP","https://www.logisticsinsider.in/indias-logistics-cost-at-7-9-of-gdp-report/"],
+["PIB Backgrounder, PM GatiShakti (Oct 2026)","https://pib.gov.in/PressReleasePage.aspx?PRID=2322164"],
+["IANS, Projects worth ₹18.66 lakh crore okayed under PM Gati Shakti (Aug 2026)","https://ianslive.in/big-ticket-infra-projects-worth-rs-1866-lakh-crore-okayed-under-pm-gati-shakti--20260816210003"],
+["PIB, CCEA approves PM Gati Shakti institutional framework (Oct 2021)","https://pib.gov.in/PressReleasePage.aspx?PRID=1765449"],
+["PIB, Sagarmala programme document (Apr 2026)","https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/apr/doc2026411845301.pdf"],
+["IANS, Sagarmala: 315 projects worth ₹1.57 lakh crore completed (Apr 2026)","https://ianslive.in/sagarmala-315-projects-worth-rs-157-lakh-crore-completed-to-boost-maritime-sector--20260411111319"],
+["Sagarmala, Institutional framework","https://sagarmala.gov.in/about-sagarmala/sagarmala-institutional-framework"],
+["The Tribune, Over half of key Sagarmala projects delayed (Jul 2025)","https://www.tribuneindia.com/news/india/over-half-of-key-sagarmala-projects-delayed-amid-land-bureaucratic-hurdles/amp"],
+["PRS, Standing Committee report on Sagarmala progress (Mar 2022)","https://prsindia.org/policy/report-summaries/progress-made-in-implementation-of-sagarmala-projects"],
+["India Shipping News, Sagarmala funding cut in Budget 2026","https://indiashippingnews.com/trending-news/sagarmala-loses-steam-as-budget-2026-slashes-funding-by-29-new-maritime-schemes-get-priority/"],
+["MoPSW, Detailed Demands for Grants 2026-27","https://www.shipmin.gov.in/sites/default/files/Final%20DDG%202026-27.pdf"],
+["PIB, Cabinet approves ₹69,725 crore maritime package (Sept 2025)","https://pib.gov.in/PressReleasePage.aspx?PRID=2170573"],
+["Business Standard, Budget FY27 capex ₹12.2 trillion (Feb 2026)","https://www.business-standard.com/budget/news/budget-fy27-capex-push-rs-12-trillion-126020100870_1.html"],
+["Business Today, Roads ministry gets ₹3.09 lakh crore (Feb 2026)","https://www.businesstoday.in/union-budget/story/budget-2026-roads-ministry-gets-record-rs309-lakh-crore-as-govt-doubles-down-on-infra-push-514108-2026-02-01"],
+["Free Press Journal, Railways ₹2.93 lakh crore capex (Feb 2026)","https://www.freepressjournal.in/mumbai/union-budget-202627-allocates-record-293-lakh-crore-capex-to-railways-unveils-7-high-speed-corridors-new-freight-line"],
+["Union Budget, Budget at a Glance (capex actuals)","https://www.indiabudget.gov.in/doc/Budget_at_Glance/bag6.pdf"],
+["Business Today, NMP 2.0 ₹16.72 lakh crore (Feb 2026)","https://www.businesstoday.in/latest/economy/story/rs1672-lakh-crore-target-govt-scales-up-asset-monetisation-under-nmp-20-till-fy30-517626-2026-02-23"],
+["NBM&CW, 142 Gati Shakti Cargo Terminals operational (Jul 2026)","https://www.nbmcw.com/news/logistics-ports-waterways/142-gati-shakti-cargo-terminals-operational-attract-rs-10-000-crore-private-investment.html"],
+["NBM&CW, LEADS 2025 top performers (May 2026)","https://www.nbmcw.com/news/logistics-ports-waterways/tamil-nadu-uttar-pradesh-mizoram-delhi-emerge-as-top-logistics-performers-in-leads-2025.html"],
+["PIB, India ranks 38 in LPI 2023","https://pib.gov.in/PressReleasePage.aspx?PRID=1944005"],
+["ITLN, Economic Survey 2025-26 on Gati Shakti and capex","https://www.itln.in/road-transportation/economic-survey-2026-pm-gatishakti-public-capex-to-drive-72-gdp-growth-in-fy27-1357973"],
+["Free Press Journal, India's exports $860 bn in FY26","https://www.freepressjournal.in/business/indias-total-exports-hit-86009-billion-in-fy26-register-422-per-cent-growth-driven-by-services-surge"]
+];
+$("srcList").innerHTML=src.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></li>`).join('');
+}
+</script>
+</body>
+</html>
